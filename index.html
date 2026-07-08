@@ -3,25 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meeting Prep: Dr. Rebecca Berman</title>
+    <title>Meeting Cheat Sheet & Flashcard: Dr. Rebecca Berman</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #1e1b4b 100%);
-            --card-bg: rgba(255, 255, 255, 0.03);
+            --bg-gradient: linear-gradient(135deg, #070a13 0%, #0f172a 100%);
+            --card-bg: rgba(15, 23, 42, 0.6);
             --card-border: rgba(255, 255, 255, 0.08);
-            --card-active-border: rgba(99, 102, 241, 0.4);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            --accent-primary: #6366f1;
-            --accent-secondary: #a855f7;
-            --accent-green: #10b981;
-            --accent-cyan: #06b6d4;
             --user-color: #3b82f6;
+            --user-bg: rgba(59, 130, 246, 0.08);
+            --user-border: rgba(59, 130, 246, 0.25);
             --guest-color: #ec4899;
+            --guest-bg: rgba(236, 72, 153, 0.08);
+            --guest-border: rgba(236, 72, 153, 0.25);
+            --accent-cyan: #06b6d4;
+            --accent-purple: #a855f7;
+            --accent-green: #10b981;
         }
 
         * {
@@ -38,651 +40,588 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
             overflow-x: hidden;
-            padding: 20px;
+            padding: 15px;
         }
 
         header {
-            width: 100%;
-            max-width: 700px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(to right, #6366f1, #a855f7, #06b6d4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 5px;
-        }
-
-        p.subtitle {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 700px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex-grow: 1;
-            justify-content: center;
-        }
-
-        /* Flow Progress Bar */
-        .progress-container {
-            width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            position: relative;
+            padding: 10px 20px 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 15px;
+        }
+
+        .header-title h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #3b82f6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-title p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 3px;
+        }
+
+        /* Scenario Navigator Bar */
+        .scenarios-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 5px 15px 15px 15px;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE 10+ */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .scenarios-nav::-webkit-scrollbar {
+            display: none; /* Safari and Chrome */
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-color: #3b82f6;
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        /* Split Screen Container */
+        .split-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            flex-grow: 1;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
             padding: 0 10px;
         }
 
-        .progress-line {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.05);
-            z-index: 1;
-            transform: translateY(-50%);
-        }
-
-        .progress-line-fill {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            height: 2px;
-            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
-            z-index: 1;
-            transform: translateY(-50%);
-            width: 0%;
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .progress-dot {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: #1e293b;
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            font-weight: 700;
-            z-index: 2;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: var(--text-secondary);
-        }
-
-        .progress-dot.active {
-            border-color: var(--accent-primary);
-            color: var(--text-primary);
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
-            transform: scale(1.15);
-            background: var(--accent-primary);
-        }
-
-        .progress-dot.completed {
-            border-color: var(--accent-secondary);
-            background: var(--accent-secondary);
-            color: white;
-        }
-
-        /* Flashcard Wrapper */
-        .card-wrapper {
-            width: 100%;
-            height: 480px;
-            perspective: 1000px;
-            margin-bottom: 25px;
-            position: relative;
-        }
-
-        .card {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-        }
-
-        .card.flipped {
-            transform: rotateY(180deg);
-        }
-
-        .card-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
+        /* Panel Common Design */
+        .panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             border-radius: 24px;
-            padding: 30px;
+            padding: 25px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background: rgba(30, 41, 59, 0.45);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--card-border);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            transition: border-color 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 480px;
         }
 
-        .card:hover .card-face {
-            border-color: var(--card-active-border);
+        .panel-left {
+            border-left: 4px solid var(--guest-color);
+            background: radial-gradient(circle at top left, rgba(236, 72, 153, 0.03) 0%, transparent 70%), var(--card-bg);
         }
 
-        .card-back {
-            transform: rotateY(180deg);
+        .panel-right {
+            border-left: 4px solid var(--user-color);
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.03) 0%, transparent 70%), var(--card-bg);
         }
 
-        /* Speaker Tag */
-        .speaker-badge {
+        /* Badges */
+        .badge {
             align-self: flex-start;
-            padding: 6px 16px;
+            padding: 6px 14px;
             border-radius: 50px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             display: flex;
             align-items: center;
             gap: 6px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
-        .speaker-badge.user {
-            background: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-            border: 1px solid rgba(59, 130, 246, 0.3);
+        .badge-left {
+            background: var(--guest-bg);
+            color: var(--guest-color);
+            border: 1px solid var(--guest-border);
         }
 
-        .speaker-badge.guest {
-            background: rgba(236, 72, 153, 0.15);
-            color: #f472b6;
-            border: 1px solid rgba(236, 72, 153, 0.3);
+        .badge-right {
+            background: var(--user-bg);
+            color: var(--user-color);
+            border: 1px solid var(--user-border);
         }
 
-        .speaker-dot {
+        .dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
         }
 
-        .speaker-badge.user .speaker-dot { background-color: var(--user-color); }
-        .speaker-badge.guest .speaker-dot { background-color: var(--guest-color); }
+        .badge-left .dot { background-color: var(--guest-color); }
+        .badge-right .dot { background-color: var(--user-color); }
 
-        /* Card Content Area */
-        .dialogue-text {
-            font-size: 1.25rem;
-            line-height: 1.6;
-            font-weight: 500;
-            overflow-y: auto;
+        /* Panel Main Text Content */
+        .content-box {
             flex-grow: 1;
-            padding-right: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .text-en {
+            font-size: 1.2rem;
+            line-height: 1.65;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .text-zh {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 15px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            display: none; /* Toggled by user */
+        }
+
+        /* Toggle Translation Button */
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-end;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease;
         }
 
-        .dialogue-text.chinese {
-            font-size: 1.15rem;
-            font-weight: 400;
-            line-height: 1.7;
+        .toggle-btn.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.25);
         }
 
-        /* Tips & Vocab Grid */
-        .metadata-section {
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        /* Cue box / metadata */
+        .cues-box {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
             padding-top: 15px;
             margin-top: 15px;
         }
 
-        .tips-title {
+        .cues-title {
             font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: var(--accent-cyan);
             font-weight: 700;
             margin-bottom: 8px;
-        }
-
-        .tips-content {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        /* Flip Prompt */
-        .flip-prompt {
-            text-align: center;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-top: 15px;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 5px;
-            opacity: 0.7;
+            gap: 6px;
         }
 
-        /* Bottom Controls */
-        .controls {
+        .cues-title.left { color: var(--accent-cyan); }
+        .cues-title.right { color: var(--accent-purple); }
+
+        .cues-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* Bottom Pagination bar for touch devices */
+        .bottom-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            width: 100%;
-            gap: 15px;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 15px;
         }
 
-        button {
+        .btn-nav {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--text-primary);
-            padding: 14px 28px;
-            border-radius: 16px;
-            font-family: 'Outfit', sans-serif;
+            padding: 12px 24px;
+            border-radius: 12px;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
-            gap: 8px;
-            user-select: none;
-            -webkit-user-select: none;
+            gap: 6px;
+            transition: all 0.2s ease;
         }
 
-        button:active {
-            transform: scale(0.95);
+        .btn-nav:active {
+            transform: scale(0.98);
         }
 
-        button.btn-primary {
-            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-            border: none;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
-        }
-
-        button.btn-primary:hover {
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
-            transform: translateY(-2px);
-        }
-
-        button:disabled {
-            opacity: 0.3;
+        .btn-nav:disabled {
+            opacity: 0.25;
             cursor: not-allowed;
-            transform: none !important;
-            box-shadow: none !important;
         }
 
-        .flip-btn-floating {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-        }
-
-        /* Quick Reference List for Tablet Layout */
-        .deck-info {
-            margin-top: 25px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-around;
-            font-size: 0.8rem;
+        .topic-indicator {
+            font-size: 0.9rem;
             color: var(--text-secondary);
+            font-weight: 500;
         }
 
-        .deck-info-item span {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        /* Custom Scrollbar for Card Text */
-        .dialogue-text::-webkit-scrollbar {
-            width: 4px;
-        }
-        .dialogue-text::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .dialogue-text::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-        }
-
-        /* SVG Icons */
-        svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 1.5rem; }
-            .card-wrapper { height: 420px; }
-            .dialogue-text { font-size: 1.1rem; }
-            button { padding: 12px 20px; font-size: 0.9rem; }
+        /* Responsive Layout: Stacks on mobile, splits on iPad landscape/large screens */
+        @media (max-width: 900px) {
+            .split-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .panel {
+                min-height: auto;
+            }
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Dr. Rebecca Berman Meeting Prep</h1>
-        <p class="subtitle">Interactive Flashcards for Simulation & Assessment Discussion</p>
+        <div class="header-title">
+            <h1>Dr. Rebecca Berman Interview Simulator</h1>
+            <p>Split-Screen Dialogue Aid for Simulation-Based Residency Assessment & AI-TRM Analysis</p>
+        </div>
+        <button class="btn-nav" style="padding: 8px 14px; font-size: 0.8rem;" onclick="toggleAllTranslations()">
+            🌐 Toggle All Translations
+        </button>
     </header>
 
-    <div class="container">
-        <!-- Progress / Timeline Tracker -->
-        <div class="progress-container">
-            <div class="progress-line"></div>
-            <div class="progress-line-fill" id="progress-line-fill"></div>
-            <div class="progress-dot active" onclick="goToCard(0)">1</div>
-            <div class="progress-dot" onclick="goToCard(1)">2</div>
-            <div class="progress-dot" onclick="goToCard(2)">3</div>
-            <div class="progress-dot" onclick="goToCard(3)">4</div>
-            <div class="progress-dot" onclick="goToCard(4)">5</div>
-            <div class="progress-dot" onclick="goToCard(5)">6</div>
-            <div class="progress-dot" onclick="goToCard(6)">7</div>
-        </div>
+    <!-- Scrollable Scenario Navigation Bar -->
+    <div class="scenarios-nav" id="nav-bar">
+        <!-- Tabs dynamically rendered by JavaScript -->
+    </div>
 
-        <!-- Flashcard -->
-        <div class="card-wrapper">
-            <div class="card" id="main-card" onclick="flipCard()">
-                <!-- Front Face (English Dialogue) -->
-                <div class="card-face card-front">
-                    <div>
-                        <div class="speaker-badge" id="front-speaker-badge">
-                            <div class="speaker-dot"></div>
-                            <span id="front-speaker-name">YOU (Intro)</span>
-                        </div>
-                        <div class="dialogue-text" id="front-text">
-                            "Hi Dr. Berman, it’s a pleasure to meet you. Welcome to Taiwan..."
-                        </div>
-                    </div>
-                    <div>
-                        <div class="metadata-section">
-                            <div class="tips-title" id="front-tips-title">🔑 Pronunciation & Cues</div>
-                            <div class="tips-content" id="front-tips-content">
-                                Speak slowly and confidently. Emphasize: "AI model", "TRM", and "EPAs".
-                            </div>
-                        </div>
-                        <div class="flip-prompt">
-                            <svg viewBox="0 0 24 24"><path d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1v4l4-4H2c0-3.31 2.69-6 6-6z"/></svg>
-                            Tap Card to Flip to Chinese Translation
-                        </div>
-                    </div>
-                </div>
+    <!-- Split Screen Content -->
+    <div class="split-container">
+        <!-- Left Side: Dr. Berman (Guest) -->
+        <div class="panel panel-left">
+            <div class="badge badge-left">
+                <div class="dot"></div>
+                <span>Dr. Rebecca Berman (UCSF)</span>
+            </div>
+            
+            <button class="toggle-btn" id="toggle-left" onclick="toggleTranslation('left')">
+                📄 Show Translation
+            </button>
 
-                <!-- Back Face (Chinese Translation) -->
-                <div class="card-face card-back">
-                    <div>
-                        <div class="speaker-badge" id="back-speaker-badge">
-                            <div class="speaker-dot"></div>
-                            <span id="back-speaker-name">YOU (中文對照)</span>
-                        </div>
-                        <div class="dialogue-text chinese" id="back-text">
-                            「Berman 醫師您好，很高興見到您，歡迎來到台灣...」
-                        </div>
-                    </div>
-                    <div>
-                        <div class="metadata-section">
-                            <div class="tips-title" id="back-tips-title">💡 Discussion Goal / Strategy</div>
-                            <div class="tips-content" id="back-tips-content">
-                                Open the conversation by connecting simulation medicine directly with UCSF's core competency milestones.
-                            </div>
-                        </div>
-                        <div class="flip-prompt">
-                            <svg viewBox="0 0 24 24"><path d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1v4l4-4H2c0-3.31 2.69-6 6-6z"/></svg>
-                            Tap Card to Flip back to English
-                        </div>
-                    </div>
-                </div>
+            <div class="content-box">
+                <div class="text-en" id="left-text-en">Loading...</div>
+                <div class="text-zh" id="left-text-zh">載入中...</div>
+            </div>
+
+            <div class="cues-box">
+                <div class="cues-title left" id="left-cues-title">👂 Listening Cues & Concept</div>
+                <div class="cues-text" id="left-cues-text">Loading...</div>
             </div>
         </div>
 
-        <!-- Controls -->
-        <div class="controls">
-            <button id="prev-btn" onclick="prevCard()" disabled>
-                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-                Previous
-            </button>
-            <button class="flip-btn-floating" onclick="event.stopPropagation(); flipCard();" title="Flip Card">
-                <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm-6 8c0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3c-3.31 0-6-2.69-6-6z"/></svg>
-            </button>
-            <button id="next-btn" class="btn-primary" onclick="nextCard()">
-                Next
-                <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
-            </button>
-        </div>
+        <!-- Right Side: You (Emergency Physician / Director) -->
+        <div class="panel panel-right">
+            <div class="badge badge-right">
+                <div class="dot"></div>
+                <span>You (ER Physician / Program Director)</span>
+            </div>
 
-        <!-- Deck Info -->
-        <div class="deck-info">
-            <div class="deck-info-item">Role: <span id="deck-speaker-type">YOU</span></div>
-            <div class="deck-info-item">Stage: <span id="deck-stage">Introduction</span></div>
-            <div class="deck-info-item">Progress: <span id="deck-fraction">1 / 7</span></div>
+            <button class="toggle-btn" id="toggle-right" onclick="toggleTranslation('right')">
+                📄 Show Translation
+            </button>
+
+            <div class="content-box">
+                <div class="text-en" id="right-text-en">Loading...</div>
+                <div class="text-zh" id="right-text-zh">載入中...</div>
+            </div>
+
+            <div class="cues-box">
+                <div class="cues-title right" id="right-cues-title">🗣️ Speaking Tips & Strategy</div>
+                <div class="cues-text" id="right-cues-text">Loading...</div>
+            </div>
         </div>
     </div>
 
+    <!-- Bottom Controls -->
+    <div class="bottom-bar">
+        <button class="btn-nav" id="prev-btn" onclick="prevTopic()">
+            ◀ Previous Topic
+        </button>
+        <div class="topic-indicator" id="topic-fraction">
+            Topic 1 of 9
+        </div>
+        <button class="btn-nav" id="next-btn" onclick="nextTopic()">
+            Next Topic ▶
+        </button>
+    </div>
+
     <script>
-        // Data for cards
-        const dialogueData = [
+        // Highly expanded dialogue database (9 scenarios)
+        const database = [
             {
-                speaker: "You",
-                role: "user",
-                stage: "1. Opening & Project Pitch",
-                english: `"Hi Dr. Berman, it’s a pleasure to meet you. Welcome to Taiwan. My name is [Your Name]. I am an emergency physician and the Residency Program Director here. My primary focus is on simulation medicine and interprofessional teamwork. Specifically, my current interest is exploring how to integrate simulation into residency assessment, particularly by mapping simulation outcomes to clinical milestones and EPAs (Entrustable Professional Activities). I’m very keen to learn how UCSF bridges the gap between simulation performance and clinical competency data. One of our key initiatives is developing an AI model that analyzes team dialogue to assess Team Resource Management (TRM) behaviors during simulations. We are exploring how to integrate this automated data into residency assessment, specifically by mapping these teamwork behaviors directly to clinical milestones and EPAs. Given your leadership in residency curriculum design and milestone evaluation at UCSF, I would love to hear your insights on how technology like AI can shape the future of residency assessment and entrustment decisions."`,
-                chinese: `「Berman 醫師您好，很高興見到您，歡迎來到台灣。我是 [您的名字]。我是急診科醫師，也是這裡的住院醫師計畫主持人。我的核心焦點在於擬真醫學與跨領域團隊合作。具體來說，我目前的興趣在於探索如何將擬真結合住院醫師評估，特別是透過將模擬結果對接到臨床里程碑和 EPAs。我非常渴望學習 UCSF 如何銜接擬真表現與臨床勝任力數據。我們目前的一項核心計畫，是開發一個 AI 模型來分析模擬情境中的團隊對話，以評估團隊資源管理（TRM）行為。我們正探索如何將這些自動化數據融入住院醫師評估，特別是將這些團隊合作行為對接至里程碑和 EPAs。鑑於您在 UCSF 住院醫師課程設計和里程碑評估方面的領導地位，我很想聽聽您對於 AI 等技術如何重塑住院醫師評估和可信任度決策的見解。」`,
-                frontCues: "🗣️ <b>Pronunciation & Cues:</b><br>• Pace yourself. Do not rush this combined opening.<br>• Boldly highlight: <b>'AI model'</b>, <b>'TRM'</b>, and <b>'EPAs'</b>.<br>• Pause briefly after <i>'Welcome to Taiwan'</i> to establish eye contact.",
-                backStrategy: "🎯 <b>Strategic Goal:</b><br>Establish your dual role (Clinical + Educator), pitch the cutting-edge AI dialogue project, and immediately direct the topic to her expertise in Milestones/EPAs."
+                title: "1. Opening & Pitch",
+                guest: {
+                    en: `"Hello! It is wonderful to meet you. Thank you so much for inviting me to Taiwan and to your hospital. I am very eager to learn about your programs here and see how you organize your medical education."`,
+                    zh: `「你好！非常高興見到你。非常感謝你邀請我來到台灣和你們的醫院。我很渴望了解你們這裡的培訓計畫，並看看你們是如何規劃醫學教育的。」`,
+                    cues: "Friendly opening. She is a seasoned clinician and administrator. Be ready to pivot directly into your academic specialty."
+                },
+                user: {
+                    en: `"Hi Dr. Berman, it’s a pleasure to meet you. Welcome to Taiwan. My name is [Your Name]. I am an emergency physician and the Residency Program Director here. My primary focus is on simulation medicine and interprofessional teamwork. Specifically, my current interest is exploring how to integrate simulation into residency assessment, particularly by mapping simulation outcomes to clinical milestones and EPAs (Entrustable Professional Activities). I’m very keen to learn how UCSF bridges the gap between simulation performance and clinical competency data. One of our key initiatives is developing an AI model that analyzes team dialogue to assess Team Resource Management (TRM) behaviors during simulations. Given your leadership in residency curriculum design and milestone evaluation at UCSF, I would love to hear your insights on how technology like AI can shape the future of residency assessment and entrustment decisions."`,
+                    zh: `「Berman 醫師您好，很高興見到您，歡迎來到台灣。我是 [您的名字]。我是急診科醫師，也是這裡的住院醫師計畫主持人。我的核心焦點在於擬真醫學與跨領域團隊合作。具體來說，我目前的興趣在於探索如何將擬真結合住院醫師評估，特別是透過將模擬結果對接到臨床里程碑和 EPAs。我非常渴望學習 UCSF 如何銜接擬真表現與臨床勝任力數據。我們目前的一項核心計畫，是開發一個 AI 模型來分析模擬情境中的團隊對話，以評估團隊資源管理（TRM）行為。鑑於您在 UCSF 住院醫師課程設計和里程碑評估方面的領導地位，我很想聽聽您對於 AI 等技術如何重塑住院醫師評估和可信任度決策的見解。」`,
+                    tips: "Speak slowly and confidently. Emphasize: <b>'simulation assessment'</b>, <b>'AI model'</b>, <b>'TRM'</b>, and <b>'EPAs'</b>."
+                }
             },
             {
-                speaker: "Dr. Rebecca Berman",
-                role: "guest",
-                stage: "2. Berman's Reaction",
-                english: `"It’s wonderful to meet you too, Dr. [Last Name]. Thank you for the warm welcome! What you just described is absolutely fascinating. At UCSF, we constantly struggle with the burden of milestone assessment on our clinical faculty. Attending feedback can be highly subjective, and we rarely get to observe certain critical teamwork behaviors in real-time. Using AI to analyze team dialogue in simulation to capture TRM behaviors sounds like a game-changer. How exactly does your AI model process the dialogue? Are you using natural language processing (NLP) to track specific patterns, like closed-loop communication?"`,
-                chinese: `「很高興認識你，[你的姓氏] 醫師。謝謝你的熱情歡迎！你剛才描述的計畫真的太引人入勝了。在 UCSF，我們經常為了臨床教師評估里程碑的負擔而掙扎。主治醫師的回饋往往很主觀，且我們很少能即時觀察到某些關鍵的團隊合作行為。利用 AI 分析模擬中的團隊對話來捕捉 TRM 行為，聽起來是個顛覆性的做法。你們的 AI 模型具體是如何處理對話的？你們是用自然語言處理（NLP）來追蹤特定模式，例如閉環溝通嗎？」`,
-                frontCues: "👂 <b>What to Listen For:</b><br>• Listen for her enthusiasm about the <i>'burden of milestone assessment'</i>.<br>• She will likely ask you to explain the technical details (e.g., <i>'How exactly does your AI model process the dialogue?'</i>).",
-                backStrategy: "🎯 <b>Strategic Goal:</b><br>Dr. Berman validated the clinical pain point (faculty evaluation fatigue). Be ready to explain the conversational markers your AI tracks without getting too bogged down in pure code terms."
+                title: "2. AI & Audio Processing",
+                guest: {
+                    en: `"That is a highly ambitious project! Using AI to assess Team Resource Management (TRM) from speech sounds fascinating. But in a noisy resuscitation room or high-fidelity simulation, audio quality must be a nightmare. How does your model handle multi-speaker overlap? And does it process Chinese, or code-switching between Chinese and English medical jargon?"`,
+                    zh: `「這真的是個雄心勃勃的計畫！利用 AI 來分析對話以評估團隊資源管理（TRM）聽起來很有趣。但在噪雜的急救室或高仿真模擬艙中，音訊品質想必是一場噩夢。你們的模型如何處理多個發言者的聲音重疊？還有，它是處理中文，還是能處理中英文夾雜的醫學術語？」`,
+                    cues: "Listen for technical queries: <b>'audio quality'</b>, <b>'multi-speaker overlap'</b> (聲音重疊), <b>'code-switching'</b> (中英夾雜/語言轉換)."
+                },
+                user: {
+                    en: `"You hit on our exact technical hurdles. We use boundary microphones and lapel mics during simulations to minimize noise. For speaker separation, we employ a voice diarization model to tag who is speaking. Regarding language, we trained our Automatic Speech Recognition (ASR) system on a dataset of local clinical conversations to recognize both Chinese and English medical jargon. We then run NLP models to identify communication patterns like closed-loop validation, rather than parsing perfect grammar."`,
+                    zh: `「您點出了我們核心的技術瓶頸。我們在模擬過程中使用邊界麥克風和領夾式麥克風來將噪音降到最低。在人聲分離方面，我們使用聲紋標記（voice diarization）模型來標記發言者。至於語言，我們利用本地臨床對話數據集來訓練我們的自動語音識別（ASR）系統，使其能辨識中文和英文醫學術語。接著，我們運行 NLP 模型來辨識溝通模式（如閉環回報），而不是去解析完美的語法。」`,
+                    tips: "Use terms like: <b>'voice diarization'</b> (聲紋標記/分人說話技術), <b>'Automatic Speech Recognition (ASR)'</b> (語音識別), <b>'code-switching'</b> (中英夾雜) or <b>'medical jargon'</b>."
+                }
             },
             {
-                speaker: "You",
-                role: "user",
-                stage: "3. Your Follow-Up (Technical / Clinical)",
-                english: `"Yes, exactly. We are currently using NLP to analyze transcribed audio from our simulation sessions. We focus on key TRM verbal behaviors, such as directed communication, closed-loop feedback, and leadership statements during resuscitation scenarios. We then match these verbal markers against the specific behavioral anchors of our clinical milestones and EPAs—for example, EPA 10, which is leading a resuscitation team. The goal is to provide a semi-automated dashboard for our clinical competency committee, so they have objective, dialogue-based data to supplement their entrustment decisions. But we are still in the validation phase."`,
-                chinese: `「沒錯。我們目前使用 NLP（自然語言處理）來分析擬真訓練課程中的錄音對話。在急救情境中，我們專注於關鍵的 TRM 言語行為，例如：指名溝通、閉環回饋、以及領導口令。接著，我們會將這些言語標記與臨床里程碑和 EPA（例如 EPA 10：領導急救團隊）的具體行為錨點進行比對。我們的目標是為臨床勝任力委員會（CCC）提供一個半自動化的數據儀表板，讓他們擁有基於對話的客觀數據，來輔助他們做出可信任度決策。不過，我們目前仍在效度驗證階段。」`,
-                frontCues: "🗣️ <b>Key Vocab & Cues:</b><br>• <b>Directed communication</b> (指名溝通/定向溝通)<br>• <b>Closed-loop feedback</b> (閉環回饋)<br>• <b>Resuscitation scenarios</b> (急救/復甦情境 - 讀音: <i>ri-suhs-i-TEY-shuhn</i>)<br>• <b>Behavioral anchors</b> (行為錨點)",
-                backStrategy: "🎯 <b>Strategic Goal:</b><br>Show that the AI is not a gimmick, but a scientifically mapped tool aligned directly with the ACGME framework and EPA definitions."
+                title: "3. Quiet vs. Active Residents",
+                guest: {
+                    en: `"That's interesting. However, from an assessment standpoint, communication styles are highly variable. Some residents are naturally quiet but exceptionally competent in non-verbal clinical duties. If the AI relies heavily on analyzing verbal dialogue, isn't there a risk of bias? How do you prevent penalizing introverted trainees?"`,
+                    zh: `「很有意思。然而從評估的角度來看，溝通風格是非常多樣的。有些住院醫師天生少言，但在非言語的臨床職責上極為優秀。如果 AI 嚴重依賴分析言語對話，難道不會有偏見的風險嗎？你們如何避免懲罰到內向的受訓者？」`,
+                    cues: "Listen for educational biases: <b>'communication styles'</b> (溝通風格變異), <b>'bias'</b> (偏見), <b>'penalizing introverted trainees'</b> (懲罰內向受訓者)."
+                },
+                user: {
+                    en: `"That is a critical concern we discuss constantly. Our AI is designed to look for the *functional impact* of communication rather than sheer word count or talkativeness. For example, if a team leader gives an order, does the quiet resident close the loop with a brief 'Order received'? We score the completeness of the communication loop and role-based tasks, not eloquence. The AI's role is to track safety-critical TRM checkpoints, which must be voiced regardless of personality."`,
+                    zh: `「這是一個非常關鍵的考量，我們也經常討論。我們的 AI 設計旨在尋找溝通的『功能性影響』，而非單純的字數或說話的多寡。例如，如果團隊領導者下達指令，內向的住院醫師是否能用簡短的『收到指令』來完成閉環回報？我們評估的是溝通環節的完整性和角色任務的達成，而非口才。AI 的角色是追蹤安全關鍵的 TRM 檢核點，不論個性如何，這些關鍵對話在臨床安全上都是必須發聲的。」`,
+                    tips: "Emphasize <b>'functional impact of communication'</b>, <b>'completeness of the loop'</b>, and <b>'safety-critical TRM checkpoints'</b>."
+                }
             },
             {
-                speaker: "Dr. Rebecca Berman",
-                role: "guest",
-                stage: "4. Berman's Deep Dive",
-                english: `"That is incredibly forward-thinking. Mapping dialogue patterns to EPA behavioral anchors is brilliant, but I imagine it's also very challenging. How do you handle the variance in how different residents speak? For instance, some residents might be naturally quiet but still highly competent team players. Also, how do your faculty members feel about this? Are they receptive to using AI-generated data for high-stakes decisions like milestone tracking?"`,
-                chinese: `「這真的非常前瞻。將對話模式與 EPA 行為錨點進行比對很聰明，但我可以想像這極具挑戰性。你們如何處理不同住院醫師說話方式的差異？例如，有些住院醫師天生比較安靜，但仍是很有能力的團隊成員。此外，你們的教職員對此有何看法？他們能接受將 AI 產生的數據用於 Milestone 追蹤這種攸關前途的評估決定嗎？」`,
-                frontCues: "👂 <b>What to Listen For:</b><br>• Key concerns: <b>'variance in how residents speak'</b> (安靜的住院醫師會不會吃虧).<br>• <b>'Receptive'</b> (接受度) of the faculty to AI-generated assessment.",
-                backStrategy: "🎯 <b>Strategic Goal:</b><br>Acknowledge that these are the multi-million dollar questions. Explain that AI is meant to support and objective-ize faculty feedback, not replace human judgment."
+                title: "4. Faculty Trust & 'Black Box'",
+                guest: {
+                    en: `"Medical educators are often skeptical of AI because of the 'black box' problem. If your Clinical Competency Committee (CCC) receives an AI report saying a resident is lagging in leadership, but the faculty evaluator disagrees, how do you resolve that? How do you build trust with your educators?"`,
+                    zh: `「醫學教育家往往因為『黑盒子』問題而對 AI 持懷疑態度。如果您的臨床勝任力委員會（CCC）收到一份 AI 報告說某位住院醫師在領導能力上落後，但臨床教師評估者不同意，您該如何解決？您如何與您的教師建立信任？」`,
+                    cues: "Listen for administrative resistance terms: <b>'black box'</b>, <b>'Clinical Competency Committee (CCC)'</b>, <b>'build trust'</b>."
+                },
+                user: {
+                    en: `"We explicitly position our AI tool as a 'Co-pilot' or 'Formative Assistant' rather than a high-stakes grader. The AI report always links the score directly to the raw transcript timestamp. This transparency allows faculty to click and read exactly *why* the AI flagged a behavior. By keeping the human in the loop, the faculty remain the ultimate decision-makers, and they use the AI data as an objective starting point for debriefing."`,
+                    zh: `「我們明確地將我們的 AI 工具定位為『副駕駛』或『形成性輔助工具』，而不是最終評分者。AI 報告會直接將評分連結到原始逐字稿的時間戳記。這種透明度使教師能夠點擊並閱讀 AI 標記某個行為的具體原因。藉由保持『人機協同』，教師仍是最終決策者，他們只是將 AI 數據作為引導時的客觀參考起點。」`,
+                    tips: "Highlight: <b>'human-in-the-loop'</b> (人機協作), <b>'supplement, not replacement'</b>, and <b>'raw transcript timestamps'</b> (原始逐字稿時間戳記)."
+                }
             },
             {
-                speaker: "You",
-                role: "user",
-                stage: "5. Defending & Refining your position",
-                english: `"Those are critical questions, and they are exactly the challenges we are trying to address. To account for individual communication styles, we are refining our AI training set to focus on the 'functional' aspect of dialogue—like whether a critical order was acknowledged—rather than just sentence structure. As for faculty acceptance, we treat the AI data as a supplement, not a replacement, for faculty observation. It acts as a 'second set of eyes' for the debriefing. Actually, I would love to hear: How does UCSF prepare faculty to integrate new technologies or standardized assessment tools into your Clinical Competency Committees?"`,
-                chinese: `「這些都是非常關鍵的問題，也正是我們正在努力克服的挑戰。為了把個人溝通風格的差異納入考量，我們正在優化 AI 的訓練集，專注於對話的『功能性』——例如某個關鍵指令是否有被確認接收——而不是僅看句子結構。至於教師接受度，我們將 AI 數據視為『輔助』，而非取代教師的觀察。它在引導（debriefing）時扮演『第二雙眼睛』的角色。事實上，我很想請教：UCSF 是如何培訓師資，將新技術或標準化評估工具融入你們的臨床勝任力委員會（CCC）中的？」`,
-                frontCues: "🗣️ <b>Key Vocab & Cues:</b><br>• <b>Functional aspect</b> (功能面 / 實質效果)<br>• <b>Second set of eyes</b> (第二隻眼睛 - 完美的比喻，強調 AI 是助手)<br>• <b>Clinical Competency Committee (CCC)</b> (臨床勝任力委員會)",
-                backStrategy: "🎯 <b>Strategic Goal:</b><br>Use this moment to pivot. Show how you manage quiet residents (looking at functional loop completions rather than voice volume) and seamlessly turn the question back to UCSF's faculty training."
+                title: "5. Milestones & EPA Mapping",
+                guest: {
+                    en: `"How do you map these conversational TRM metrics onto specific clinical milestones or EPAs? For example, in Internal Medicine or Emergency Medicine, managing a crashing patient is a key EPA. What is the practical mechanism you use to convert a transcript into a milestone score?"`,
+                    zh: `「你們是如何將這些言語 TRM 指標對應到具體的臨床里程碑或 EPAs 上的？例如，在內科或急診醫學中，處理瀕死病人（crashing patient）是核心 EPA。你們將逐字稿轉換為里程碑評分的具體機制是什麼？」`,
+                    cues: "Listen for competency frameworks: <b>'milestones'</b>, <b>'EPAs'</b>, <b>'crashing patient'</b> (急救瀕死病人), <b>'practical mechanism'</b>."
+                },
+                user: {
+                    en: `"We map behaviors directly to the behavioral anchors of EPAs, like EM EPA 10, which evaluates resuscitation leadership. We created a matrix where specific verbal actions correspond to milestone sub-competencies. For instance, sharing a status update out loud maps to 'establishing a shared mental model' under the teamwork milestone. The AI parses the dialogue for these anchors and presents them as mapped indicators on the dashboard."`,
+                    zh: `「我們將行為直接對應到 EPA 的行為錨點上，比如急診醫學的 EPA 10（評估復甦團隊領導能力）。我們建立了一個矩陣，將特定的言語行動對應到里程碑的次領域勝任力。例如，大聲口頭宣布狀態更新（status update），在團隊合作里程碑中對應到『建立共享心智模式』。AI 會在對話中解析這些錨點，並在儀表板上以對應指標的方式呈現出來。」`,
+                    tips: "Use vocabulary: <b>'behavioral anchors'</b> (行為錨點), <b>'sub-competencies'</b> (次領域勝任力), <b>'matrix'</b> (矩陣), and <b>'shared mental model'</b>."
+                }
             },
             {
-                speaker: "Dr. Rebecca Berman",
-                role: "guest",
-                stage: "6. Berman's Faculty Training Insights",
-                english: `"We focus heavily on faculty calibration and what we call 'shared mental models' of assessment. We hold annual calibration workshops where faculty view the same clinical or simulated scenarios and align their scoring. If we introduced an AI tool, we would frame it as a 'formative feedback assistant' first, before moving to summative milestone tracking, to build trust with the faculty. Our teachers need to feel that technology empowers them rather than grading them or their residents without context."`,
-                chinese: `「我們非常重視教師的標定（calibration）和我們所謂評估的『共享心智模式』。我們每年會舉辦標定工作坊，讓教師觀看相同的臨床或模擬案例並統一評分標準。如果我們要引入 AI 工具，我們會先將其定位為『形成性評估（輔助回饋）助手』，之後才過渡到總結性的里程碑追蹤，藉此建立教師的信任感。我們的老師需要感覺到科技是在賦予他們力量，而不是在缺乏脈絡的情況下對他們或他們的住院醫師進行評分。」`,
-                frontCues: "👂 <b>What to Listen For:</b><br>• <b>Faculty calibration</b> (教師標定/校準).<br>• <b>Shared mental models</b> (共享心智模式).<br>• <b>Formative feedback assistant</b> vs <b>Summative milestone tracking</b> (先做形成性評估輔助，再做總結性評估，這是極為務實的建議).",
-                backStrategy: "🎯 <b>Strategic Goal:</b><br>This is a goldmine of advice. Validate her points immediately in your closing response, showing you understand the educational distinction between formative (learning) and summative (ranking) assessments."
+                title: "6. Faculty Calibration at UCSF",
+                user: {
+                    en: `"I would love to learn from your experience at UCSF. How do you ensure all faculty evaluators calibrate their standards when assessing clinical milestones? Have you tried integrating any standardized technology to assist them, or is it mostly workshop-based?"`,
+                    zh: `「我很想向您在 UCSF 的經驗學習。您如何確保所有臨床教師在評估里程碑時，其標準是經過標定（校準）一致的？您是否曾嘗試引入任何標準化技術來協助他們，還是一般以工作坊為主？」`,
+                    tips: "Keep your tone inquiring and respectful. Focus on <b>'faculty calibration'</b> (教師評分標準標定) and <b>'standardized technology'</b>."
+                },
+                guest: {
+                    en: `"At UCSF, our calibration is indeed heavily workshop-based. We use 'frame-of-reference' training, where faculty watch videos of resident-patient encounters and score them together to align standards. We haven't deployed AI for direct speech assessment, but we do use dashboard analytics to track rating distributions and identify 'hawks' who grade too harshly and 'doves' who grade too softly. Technology helps us spot who needs more calibration."`,
+                    zh: `「在 UCSF，我們的標定確實非常依賴工作坊。我們使用『參照框架（frame-of-reference）』培訓，讓教師觀看住院醫師與患者互動的影片，並共同評分以對齊標準。我們還沒有部署 AI 進行直接的言語評估，但我們確實使用儀表板分析來追蹤評分分佈，以識別評分過於嚴厲的『鷹派（hawks）』和評分過於溫和的『鴿派（doves）』。科技能幫助我們找出誰需要更多標定。」`,
+                    cues: "Listen for UCSF practices: <b>'frame-of-reference training'</b> (參照框架訓練), <b>'hawks and doves'</b> (嚴厲派與溫和派評分者)."
+                }
             },
             {
-                speaker: "You",
-                role: "user",
-                stage: "7. Warm & Professional Closing",
-                english: `"That makes perfect sense. Starting with formative feedback is a very practical way to build trust and calibrate our educators before moving to summative assessment. Thank you so much, Dr. Berman, for sharing your valuable experience and for this inspiring exchange. I hope we can stay in touch as our AI project progresses. Let me introduce you to the rest of our simulation team and show you our center."`,
-                chinese: `「這非常合理。從形成性回饋（輔助學習）開始，是建立信任和在進入總結性評估前校準我們教育者的絕佳且務實做法。非常感謝 Berman 醫師分享您寶貴的經驗，以及這段極具啟發性的交流。我希望隨著我們 AI 專案的進展，我們能保持聯繫。接下來，請容我向您介紹我們擬真團隊的其他成員，並帶您參觀我們的中心。」`,
-                frontCues: "🗣️ <b>Key Vocab & Cues:</b><br>• <b>Formative feedback</b> (形成性回饋)<br>• <b>Summative assessment</b> (總結性評估)<br>• <b>Inspiring exchange</b> (具啟發性的交流)<br>• Close with a warm smile and gesturing to transition to the site tour.",
-                backStrategy: "🎯 <b>Strategic Goal:</b><br>Wrap up the conversation on a high note by summarizing her best piece of advice (formative first) and smoothly pivoting to introducing the team and touring the simulation center."
+                title: "7. Psychological Safety",
+                guest: {
+                    en: `"One concern I have with introducing AI recording into simulation is psychological safety. Simulations are supposed to be safe zones where residents can make mistakes and learn. If they know an AI is recording, transcribing, and grading their communication, won't that increase anxiety and hinder learning?"`,
+                    zh: `「將 AI 錄音引入模擬教學中，我有一個擔憂是心理安全感（psychological safety）。模擬應該是個安全的區域，讓住院醫師可以在那裡犯錯並學習。如果他們知道 AI 正在錄音、轉錄並對他們的溝通評分，這難道不會增加焦慮並阻礙學習嗎？」`,
+                    cues: "Listen for educational safety: <b>'psychological safety'</b> (心理安全感), <b>'safe zones'</b> (安全區域), <b>'hinder learning'</b> (阻礙學習)."
+                },
+                user: {
+                    en: `"This is a paramount issue. To preserve psychological safety, we establish strict rules: AI simulation data is strictly confidential, anonymized, and used solely for formative feedback during debriefing. It is never used for high-stakes administrative decisions or disciplinary actions. Once residents realize the AI acts as an objective, non-judgmental mirror that helps them see their own communication gaps, they actually find it reassuring."`,
+                    zh: `「這是一個至關重要的問題。為了維護心理安全感，我們制定了嚴格的規範：AI 模擬數據是嚴格保密且匿名的，且僅用於引導（debriefing）期間的形成性回饋。它絕不用於攸關晉升的行政決策或懲處。一旦住院醫師意識到 AI 只是扮演一個客觀、不帶審判色彩的鏡子，來幫助他們看清自己的溝通落差，他們實際上會感到很安心。」`,
+                    tips: "Highlight policy safeguards: <b>'strictly confidential'</b>, <b>'anonymized'</b> (匿名化), <b>'non-judgmental mirror'</b> (不帶審判色彩的鏡子)."
+                }
+            },
+            {
+                title: "8. Interprofessional TRM",
+                guest: {
+                    en: `"In emergency departments and critical care, TRM is not just about the physician; it is deeply interprofessional. Nurses, pharmacists, and respiratory therapists are crucial parts of the team. Can your AI model capture these interprofessional dynamics, or is it only focused on the resident's output?"`,
+                    zh: `「在急診室和加護病房中，TRM 不僅僅關乎醫師，它更是深度的跨領域合作。護理師、藥師和呼吸治療師都是團隊的關鍵成員。你們的 AI 模型能夠捕捉這些跨領域的互動動態嗎？還是它只專注於住院醫師的產出？」`,
+                    cues: "Listen for multidisciplinary elements: <b>'interprofessional'</b> (跨領域/跨專業), <b>'capture interprofessional dynamics'</b>."
+                },
+                user: {
+                    en: `"Our model is built specifically for team-level dynamics. By tagging different lapel microphones, we track communication flow between roles—for instance, a physician prescribing a drug and the pharmacist verifying it. This allows us to assess not just individual leadership, but how effectively the resident fosters an environment of collaborative shared mental models. This is key for evaluating advanced communication milestones."`,
+                    zh: `「我們的模型是專門為團隊層級的互動而建的。藉由標記不同的領夾式麥克風，我們可以追蹤不同角色之間的溝通流——例如，醫師開立處方，藥師進行確認。這使我們不僅能評估個人的領導力，還能評估住院醫師如何有效地建立一個跨領域共享心智模式的合作環境。這對於評估高階溝通里程碑至關重要。」`,
+                    tips: "Use concepts like: <b>'team-level dynamics'</b>, <b>'fosters collaborative environment'</b>, and <b>'communication flow between roles'</b>."
+                }
+            },
+            {
+                title: "9. Closing & Joint Pilot",
+                guest: {
+                    en: `"This has been a very inspiring conversation. Your integration of AI, simulation, and EPA mapping is at the forefront of where medical education is headed. I would love to follow your progress, and perhaps we could explore some cross-institutional comparisons in the future using your evaluation tool."`,
+                    zh: `「這是一次非常具啟發性的對話。你們將 AI、擬真與 EPA 對接的整合，正處於醫學教育未來走向的前沿。我很樂意追蹤你們的進度，或許未來我們可以利用你們的評估工具來進行一些跨院、跨國的比較研究。」`,
+                    cues: "Listen for collaboration signals: <b>'inspiring conversation'</b>, <b>'cross-institutional comparisons'</b> (跨機構比較研究)."
+                },
+                user: {
+                    en: `"That would be an incredible opportunity, Dr. Berman. Partnering with UCSF for cross-institutional research would help us validate our models in different cultural and clinical training settings. Thank you so much for your time and for sharing your invaluable insights today. It has been a truly inspiring exchange. Let me introduce you to our simulation team now and guide you on a tour of our center."`,
+                    zh: `「Berman 醫師，這對我們來說會是一個極佳的機會。能與 UCSF 合作進行跨機構研究，將能幫助我們在不同的文化和臨床培訓環境中驗證我們的模型。非常感謝您抽空並分享您寶貴的見解，這真是一次極具啟發性的交流。現在，請容我向您介紹我們的擬真團隊，並帶您參觀我們的中心。」`,
+                    tips: "Express gratitude warmly. Conclude with a clear next step: introducing the team and moving to the facility tour."
+                }
             }
         ];
 
-        let currentCardIndex = 0;
-        const mainCard = document.getElementById('main-card');
-        const progressDots = document.querySelectorAll('.progress-dot');
-        const progressLineFill = document.getElementById('progress-line-fill');
+        let currentIndex = 0;
+        let showLeftTranslation = false;
+        let showRightTranslation = false;
 
-        const frontText = document.getElementById('front-text');
-        const backText = document.getElementById('back-text');
-        const frontSpeakerName = document.getElementById('front-speaker-name');
-        const backSpeakerName = document.getElementById('back-speaker-name');
-        const frontSpeakerBadge = document.getElementById('front-speaker-badge');
-        const backSpeakerBadge = document.getElementById('back-speaker-badge');
-
-        const frontTipsTitle = document.getElementById('front-tips-title');
-        const frontTipsContent = document.getElementById('front-tips-content');
-        const backTipsTitle = document.getElementById('back-tips-title');
-        const backTipsContent = document.getElementById('back-tips-content');
-
-        const deckSpeakerType = document.getElementById('deck-speaker-type');
-        const deckStage = document.getElementById('deck-stage');
-        const deckFraction = document.getElementById('deck-fraction');
-
+        // Dom Elements
+        const navBar = document.getElementById('nav-bar');
+        const leftTextEn = document.getElementById('left-text-en');
+        const leftTextZh = document.getElementById('left-text-zh');
+        const leftCuesText = document.getElementById('left-cues-text');
+        const rightTextEn = document.getElementById('right-text-en');
+        const rightTextZh = document.getElementById('right-text-zh');
+        const rightCuesText = document.getElementById('right-cues-text');
+        
         const prevBtn = document.getElementById('prev-btn');
         const nextBtn = document.getElementById('next-btn');
+        const topicFraction = document.getElementById('topic-fraction');
 
-        // Initialize Card Content
-        function updateCard() {
-            const data = dialogueData[currentCardIndex];
-            
-            // Set Text
-            frontText.innerHTML = data.english;
-            backText.innerHTML = data.chinese;
-            
-            // Set Speakers
-            const speakerLabel = data.speaker.toUpperCase();
-            frontSpeakerName.textContent = speakerLabel;
-            backSpeakerName.textContent = speakerLabel + " (中文對照)";
-            
-            // Style Badges based on role
-            if (data.role === 'user') {
-                frontSpeakerBadge.className = 'speaker-badge user';
-                backSpeakerBadge.className = 'speaker-badge user';
-                deckSpeakerType.textContent = "YOU";
-                deckSpeakerType.style.color = "var(--user-color)";
-            } else {
-                frontSpeakerBadge.className = 'speaker-badge guest';
-                backSpeakerBadge.className = 'speaker-badge guest';
-                deckSpeakerType.textContent = "DR. BERMAN";
-                deckSpeakerType.style.color = "var(--guest-color)";
-            }
+        const toggleLeft = document.getElementById('toggle-left');
+        const toggleRight = document.getElementById('toggle-right');
 
-            // Set Tips & Strategy
-            frontTipsContent.innerHTML = data.frontCues;
-            backTipsContent.innerHTML = data.backStrategy;
-            
-            if (data.role === 'user') {
-                frontTipsTitle.innerHTML = "🔑 Pronunciation & Cues";
-                backTipsTitle.innerHTML = "💡 Discussion Goal / Strategy";
-            } else {
-                frontTipsTitle.innerHTML = "👂 What to Listen For";
-                backTipsTitle.innerHTML = "💡 Berman's Educational Angle";
-            }
-
-            // Set Deck Info
-            deckStage.textContent = data.stage;
-            deckFraction.textContent = `${currentCardIndex + 1} / ${dialogueData.length}`;
-
-            // Reset card flip
-            mainCard.classList.remove('flipped');
-
-            // Update Progress Bar
-            progressDots.forEach((dot, idx) => {
-                dot.className = 'progress-dot';
-                if (idx < currentCardIndex) {
-                    dot.classList.add('completed');
-                } else if (idx === currentCardIndex) {
-                    dot.classList.add('active');
-                }
+        // Render Nav Bar Tabs
+        function renderNavBar() {
+            navBar.innerHTML = '';
+            database.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn ${idx === currentIndex ? 'active' : ''}`;
+                btn.textContent = item.title;
+                btn.onclick = () => selectTopic(idx);
+                navBar.appendChild(btn);
             });
-
-            // Fill line
-            const percentage = (currentCardIndex / (dialogueData.length - 1)) * 100;
-            progressLineFill.style.width = `${percentage}%`;
-
-            // Enable/Disable buttons
-            prevBtn.disabled = currentCardIndex === 0;
-            if (currentCardIndex === dialogueData.length - 1) {
-                nextBtn.innerHTML = `Restart <svg viewBox="0 0 24 24"><path d="M12 5V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8z"/></svg>`;
-                nextBtn.className = 'btn-primary';
-            } else {
-                nextBtn.innerHTML = `Next <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>`;
-                nextBtn.className = currentCardIndex % 2 === 0 ? 'btn-primary' : '';
+            
+            // Auto scroll nav tab into view if needed
+            const activeTab = navBar.children[currentIndex];
+            if (activeTab) {
+                activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
             }
         }
 
-        function flipCard() {
-            mainCard.classList.toggle('flipped');
+        // Update Screen Content
+        function updateScreen() {
+            const data = database[currentIndex];
+            
+            // Left Panel (Dr. Berman)
+            leftTextEn.innerHTML = data.guest.en;
+            leftTextZh.innerHTML = data.guest.zh;
+            leftCuesText.innerHTML = data.guest.cues;
+            leftTextZh.style.display = showLeftTranslation ? 'block' : 'none';
+            toggleLeft.className = `toggle-btn ${showLeftTranslation ? 'active' : ''}`;
+            toggleLeft.textContent = showLeftTranslation ? '📄 Hide Translation' : '📄 Show Translation';
+
+            // Right Panel (You)
+            rightTextEn.innerHTML = data.user.en;
+            rightTextZh.innerHTML = data.user.zh;
+            rightCuesText.innerHTML = data.user.tips;
+            rightTextZh.style.display = showRightTranslation ? 'block' : 'none';
+            toggleRight.className = `toggle-btn ${showRightTranslation ? 'active' : ''}`;
+            toggleRight.textContent = showRightTranslation ? '📄 Hide Translation' : '📄 Show Translation';
+
+            // Pagination UI
+            topicFraction.textContent = `Topic ${currentIndex + 1} of ${database.length}`;
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === database.length - 1;
+
+            renderNavBar();
         }
 
-        function nextCard() {
-            if (currentCardIndex === dialogueData.length - 1) {
-                currentCardIndex = 0;
-            } else {
-                currentCardIndex++;
+        function toggleTranslation(side) {
+            if (side === 'left') {
+                showLeftTranslation = !showLeftTranslation;
+            } else if (side === 'right') {
+                showRightTranslation = !showRightTranslation;
             }
-            updateCard();
+            updateScreen();
         }
 
-        function prevCard() {
-            if (currentCardIndex > 0) {
-                currentCardIndex--;
-                updateCard();
+        function toggleAllTranslations() {
+            const anyActive = showLeftTranslation || showRightTranslation;
+            showLeftTranslation = !anyActive;
+            showRightTranslation = !anyActive;
+            updateScreen();
+        }
+
+        function selectTopic(index) {
+            currentIndex = index;
+            updateScreen();
+        }
+
+        function nextTopic() {
+            if (currentIndex < database.length - 1) {
+                currentIndex++;
+                updateScreen();
             }
         }
 
-        function goToCard(index) {
-            currentCardIndex = index;
-            updateCard();
+        function prevTopic() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateScreen();
+            }
         }
 
-        // Initialize first card
-        updateCard();
+        // Initialize
+        updateScreen();
 
-        // Keyboard navigation (for desktop testing)
+        // Keyboard Navigation (Arrow Keys)
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === ' ') {
-                nextCard();
+            if (e.key === 'ArrowRight') {
+                nextTopic();
             } else if (e.key === 'ArrowLeft') {
-                prevCard();
-            } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-                flipCard();
+                prevTopic();
             }
         });
     </script>
